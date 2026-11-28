@@ -22,7 +22,7 @@
         alt="Portrait of {composer.fullName}"
         name="picture"
         pictureId={composer.pictureId}
-        src={`${data.apiUrl}/composer/picture`}
+        src={`${data.clientApiUrl}/composer/picture`}
       />
     </div>
   {/if}

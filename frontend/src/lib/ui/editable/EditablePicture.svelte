@@ -19,12 +19,12 @@
   };
 
   const onFileReset: ChangeEventHandler<HTMLInputElement> = () => {
-    previewUrl = `${page.data.apiUrl}/composer/picture`;
+    previewUrl = `${page.data.clientApiUrl}/composer/picture`;
   };
 
   let { name = "", pictureId, ...imgProps }: EditablePictureProps = $props();
 
-  let previewUrl: string = $state(`${page.data.apiUrl}/composer/picture`);
+  let previewUrl: string = $state(`${page.data.clientApiUrl}/composer/picture`);
 </script>
 
 {#if !IS_ADMIN && pictureId !== null}

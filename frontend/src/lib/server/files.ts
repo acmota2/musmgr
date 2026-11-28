@@ -1,8 +1,8 @@
-import { getApiUrl } from "./api";
+import { getServerApiUrl } from "./api";
 import { handleFetchError } from "./utils";
 
 export async function getFileTypes(fetch: typeof globalThis.fetch): Promise<string[]> {
-  const url = `${getApiUrl()}/file_types`;
+  const url = `${getServerApiUrl()}/file_types`;
   const res = await fetch(url);
 
   if (!res.ok) {
@@ -18,7 +18,7 @@ export async function createFile(
   pieceId: string,
   data: FormData,
 ): Promise<void> {
-  const url = `${getApiUrl()}/pieces/${pieceId}/files`;
+  const url = `${getServerApiUrl()}/pieces/${pieceId}/files`;
   const res = await fetch(url, {
     method: "POST",
     body: data,

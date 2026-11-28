@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { getApiUrl } from "./api";
+import { getServerApiUrl } from "./api";
 import { handleFetchError } from "./utils";
 
 export interface CreateComposerPayload {
@@ -32,7 +32,7 @@ export async function createComposer(
   fetch: typeof globalThis.fetch,
   data: CreateComposerPayload,
 ): Promise<string> {
-  const url = `${getApiUrl()}/composer`;
+  const url = `${getServerApiUrl()}/composer`;
   const res = await fetch(url, {
     method: "POST",
     body: JSON.stringify(data),
@@ -55,7 +55,7 @@ export async function createComposer(
 }
 
 export async function getComposer(fetch: typeof globalThis.fetch): Promise<Composer | null> {
-  const url = `${getApiUrl()}/composer`;
+  const url = `${getServerApiUrl()}/composer`;
   const res = await fetch(url);
 
   if (res.status === 404) {
@@ -80,7 +80,7 @@ export async function updateComposer(
   fetch: typeof globalThis.fetch,
   data: UpdateComposerPayload,
 ): Promise<void> {
-  const url = `${getApiUrl()}/composer`;
+  const url = `${getServerApiUrl()}/composer`;
   const res = await fetch(url, {
     method: "PATCH",
     body: JSON.stringify(data),
@@ -101,7 +101,7 @@ export async function updateComposerPicture(
   const formData = new FormData();
   formData.append("file", blob);
 
-  const url = `${getApiUrl()}/composer/picture`;
+  const url = `${getServerApiUrl()}/composer/picture`;
   const res = await fetch(url, {
     method: "PUT",
     body: formData,

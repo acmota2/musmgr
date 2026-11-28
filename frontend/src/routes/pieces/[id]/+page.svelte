@@ -27,12 +27,12 @@
       <!-- biome-ignore lint/a11y/useMediaCaption: captions not available for composer's audio files -->
       <audio
         class="audio-player"
-        src={`${data.apiUrl}/pieces/${piece.id}/files/${audios[currentAudioIndex].id}`}
+        src={`${data.clientApiUrl}/pieces/${piece.id}/files/${audios[currentAudioIndex].id}`}
         controls
       >
         {#each audios as audio}
           <source
-            src={`${data.apiUrl}/pieces/${piece.id}/files/${audio.id}`}
+            src={`${data.clientApiUrl}/pieces/${piece.id}/files/${audio.id}`}
             type="{audio.contentType}"
           >
         {/each}
@@ -48,7 +48,7 @@
         <iframe
           title={currentScore.name}
           class="right-container"
-          src={`${data.apiUrl}/pieces/${piece.id}/files/${currentScore.id}`}
+          src={`${data.clientApiUrl}/pieces/${piece.id}/files/${currentScore.id}`}
           width="100%"
           height="100%"
           style="border: none;"
@@ -62,7 +62,7 @@
       <Container class="piece-images-view">
         {#if images.length > 0}
           {#each images as image}
-            <img src={`${data.apiUrl}/pieces/${piece.id}/files/${image.id}`} alt="{image.name}">
+            <img src={`${data.clientApiUrl}/pieces/${piece.id}/files/${image.id}`} alt="{image.name}">
           {/each}
         {:else}
           <div class="no-images">

@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { getApiUrl } from "./api";
+import { getServerApiUrl } from "./api";
 import { handleFetchError } from "./utils";
 
 export interface CreatePiecePayload {
@@ -56,7 +56,7 @@ export async function createPiece(
   fetch: typeof globalThis.fetch,
   data: CreatePiecePayload,
 ): Promise<string> {
-  const url = `${getApiUrl()}/pieces`;
+  const url = `${getServerApiUrl()}/pieces`;
   const res = await fetch(url, {
     method: "POST",
     body: JSON.stringify(data),
@@ -79,7 +79,7 @@ export async function createPiece(
 }
 
 export async function getEventPieces(fetch: typeof globalThis.fetch, id: string): Promise<Piece[]> {
-  const url = `${getApiUrl()}/events/${id}/pieces`;
+  const url = `${getServerApiUrl()}/events/${id}/pieces`;
   const res = await fetch(url);
 
   if (res.status !== 200) {
@@ -98,7 +98,7 @@ export async function getEventPieces(fetch: typeof globalThis.fetch, id: string)
 }
 
 export async function getPieces(fetch: typeof globalThis.fetch): Promise<Piece[]> {
-  const url = `${getApiUrl()}/pieces`;
+  const url = `${getServerApiUrl()}/pieces`;
   const res = await fetch(url);
 
   const piecesData: PieceResponse[] = (await res.json()) || [];
@@ -114,7 +114,7 @@ export async function getPieces(fetch: typeof globalThis.fetch): Promise<Piece[]
 }
 
 export async function getPiece(fetch: typeof globalThis.fetch, id: string): Promise<Piece> {
-  const url = `${getApiUrl()}/pieces/${id}`;
+  const url = `${getServerApiUrl()}/pieces/${id}`;
   const res = await fetch(url);
 
   if (!res.ok) {
@@ -130,7 +130,7 @@ export async function getPiece(fetch: typeof globalThis.fetch, id: string): Prom
 }
 
 export async function getInstrumentationNames(fetch: typeof globalThis.fetch): Promise<string[]> {
-  const url = `${getApiUrl()}/instrumentation_names`;
+  const url = `${getServerApiUrl()}/instrumentation_names`;
   const res = await fetch(url);
 
   if (!res.ok) {
@@ -144,7 +144,7 @@ export async function getPieceFiles(
   fetch: typeof globalThis.fetch,
   id: string,
 ): Promise<PieceFile[]> {
-  const url = `${getApiUrl()}/pieces/${id}/files`;
+  const url = `${getServerApiUrl()}/pieces/${id}/files`;
   const res = await fetch(url);
 
   const pieceFiles = (await res.json()) || [];

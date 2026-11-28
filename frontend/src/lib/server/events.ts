@@ -1,5 +1,5 @@
 import { error } from "@sveltejs/kit";
-import { getApiUrl } from "./api";
+import { getServerApiUrl } from "./api";
 import { handleFetchError } from "./utils";
 
 interface GetEventResponse {
@@ -56,7 +56,7 @@ export function timetableToEventList(events: MusmgrEventTimetable): MusmgrEvent[
 }
 
 export async function getEventTypes(fetch: typeof globalThis.fetch): Promise<string[]> {
-  const url = `${getApiUrl()}/event_types`;
+  const url = `${getServerApiUrl()}/event_types`;
   const res = await fetch(url);
 
   if (!res.ok) {
@@ -70,7 +70,7 @@ export async function createEvent(
   fetch: typeof globalThis.fetch,
   data: CreateEventPayload,
 ): Promise<string> {
-  const url = `${getApiUrl()}/events`;
+  const url = `${getServerApiUrl()}/events`;
   const res = await fetch(url, {
     method: "POST",
     body: JSON.stringify(data),
@@ -93,7 +93,7 @@ export async function createEvent(
 }
 
 export async function getEvent(fetch: typeof globalThis.fetch, id: string): Promise<MusmgrEvent> {
-  const url = `${getApiUrl()}/events/${id}`;
+  const url = `${getServerApiUrl()}/events/${id}`;
   const res = await fetch(url);
 
   if (!res.ok) {
@@ -133,7 +133,7 @@ async function getEventsWithUrl(
 }
 
 export async function getEvents(fetch: typeof globalThis.fetch): Promise<MusmgrEvent[]> {
-  return await getEventsWithUrl(fetch, `${getApiUrl()}/events`);
+  return await getEventsWithUrl(fetch, `${getServerApiUrl()}/events`);
 }
 
 export async function createEventPiece(
@@ -141,7 +141,7 @@ export async function createEventPiece(
   eventId: string,
   pieceId: string,
 ): Promise<void> {
-  const url = `${getApiUrl()}/pieces/${pieceId}/events/${eventId}`;
+  const url = `${getServerApiUrl()}/pieces/${pieceId}/events/${eventId}`;
   const res = await fetch(url, {
     method: "POST",
   });
@@ -155,5 +155,5 @@ export async function getPieceEvents(
   fetch: typeof globalThis.fetch,
   pieceId: string,
 ): Promise<MusmgrEvent[]> {
-  return await getEventsWithUrl(fetch, `${getApiUrl()}/pieces/${pieceId}/events`);
+  return await getEventsWithUrl(fetch, `${getServerApiUrl()}/pieces/${pieceId}/events`);
 }
