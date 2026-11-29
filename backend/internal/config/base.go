@@ -38,7 +38,6 @@ func New() (Config, error) {
 			S3SecretAccessKey: environmentVariables.S3SecretAccessKey,
 			S3BucketName:      environmentVariables.S3BucketName,
 			S3BucketRegion:    environmentVariables.S3BucketRegion,
-			S3SSL:             environmentVariables.S3SSL,
 			S3UsePathStyle:    environmentVariables.S3UsePathStyle,
 		},
 	}, nil

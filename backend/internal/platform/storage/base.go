@@ -22,7 +22,6 @@ type StorageConfig struct {
 	S3SecretAccessKey string
 	S3BucketName      string
 	S3BucketRegion    string
-	S3SSL             bool
 	S3UsePathStyle    bool
 }
 

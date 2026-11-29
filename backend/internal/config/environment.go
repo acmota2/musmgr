@@ -28,7 +28,6 @@ type EnvConfig struct {
 	S3BucketRegion    string
 	S3AccessKeyId     string
 	S3SecretAccessKey string
-	S3SSL             bool
 	S3UsePathStyle    bool
 	TrustedProxies    []string
 }
@@ -82,7 +81,6 @@ func validateStorageConfig(storageType storage.StorageType) (map[string]string, 
 			"S3_SECRET_ACCESS_KEY",
 			"S3_BUCKET_NAME",
 			"S3_BUCKET_REGION",
-			"S3_SSL",
 		)
 		if err != nil {
 			return nil, err
@@ -159,7 +157,6 @@ func LoadFromEnv(storageType storage.StorageType) (*EnvConfig, error) {
 		S3BucketRegion:    storageEnvs["S3_BUCKET_REGION"],
 		S3AccessKeyId:     storageEnvs["S3_ACCESS_KEY_ID"],
 		S3SecretAccessKey: storageEnvs["S3_SECRET_ACCESS_KEY"],
-		S3SSL:             storageEnvs["S3_SSL"] == "true",
 		S3UsePathStyle:    storageEnvs["S3_USE_PATH_STYLE"] == "true",
 		TrustedProxies:    parseTrustedProxies(),
 	}, nil

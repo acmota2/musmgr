@@ -20,6 +20,7 @@
           biome
           curl
           docker-compose
+          garage
           git
           gh
           go

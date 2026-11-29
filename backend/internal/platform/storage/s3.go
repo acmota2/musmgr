@@ -31,13 +31,8 @@ func newS3Storage(sc *StorageConfig) (*s3Storage, error) {
 		return nil, err
 	}
 
-	endpoint := "http://" + sc.S3Endpoint
-	if sc.S3SSL {
-		endpoint = "https://" + sc.S3Endpoint
-	}
-
 	client := s3.NewFromConfig(cfg, func(o *s3.Options) {
-		o.BaseEndpoint = aws.String(endpoint)
+		o.BaseEndpoint = aws.String(sc.S3Endpoint)
 		o.UsePathStyle = sc.S3UsePathStyle
 	})
 
@@ -56,14 +51,9 @@ func newS3Storage(sc *StorageConfig) (*s3Storage, error) {
 		}
 	}
 
-	// Presign client uses the public-facing endpoint so generated URLs
-	// are reachable by browsers (not Docker-internal hostnames).
-	publicEndpoint := endpoint
+	publicEndpoint := sc.S3Endpoint
 	if sc.S3PublicEndpoint != "" {
-		publicEndpoint = "http://" + sc.S3PublicEndpoint
-		if sc.S3SSL {
-			publicEndpoint = "https://" + sc.S3PublicEndpoint
-		}
+		publicEndpoint = sc.S3PublicEndpoint
 	}
 	presignClient := s3.NewFromConfig(cfg, func(o *s3.Options) {
 		o.BaseEndpoint = aws.String(publicEndpoint)
